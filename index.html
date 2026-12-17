@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ARCON CORPORATION: innovación, desarrollo de software, sistemas empresariales y soluciones digitales.">
+  <meta name="theme-color" content="#020817">
+  <title>ARCON CORPORATION | Innovación, Tecnología y Futuro</title>
+  <style>
+    :root{--bg:#020817;--panel:#06152b;--blue:#08aaff;--cyan:#00e5ff;--gold:#f4c542;--white:#f4f8ff;--muted:#b8c7dc;--line:rgba(0,174,255,.55)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{font-family:Arial,Helvetica,sans-serif;color:var(--white);background:radial-gradient(ellipse at 50% 0%,#0b2850 0,#030d20 43%,#010510 100%);min-height:100vh}
+    a{color:inherit;text-decoration:none}
+    .site-header{height:78px;padding:0 4%;display:flex;align-items:center;justify-content:space-between;gap:24px;position:sticky;top:0;z-index:1000;background:rgba(1,8,22,.94);border-bottom:1px solid var(--blue);box-shadow:0 5px 25px #008cff25;backdrop-filter:blur(14px)}
+    .brand{display:flex;align-items:center;gap:13px;min-width:max-content}
+    .brand-mark{width:54px;height:54px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:34px;font-weight:900;text-shadow:0 0 12px #ffc928;box-shadow:0 0 17px #08aaff70,inset 0 0 12px #08aaff30}
+    .brand-name{font-size:25px;letter-spacing:5px;font-weight:800}
+    .brand-sub{font-size:10px;letter-spacing:4px;color:var(--cyan);margin-top:3px}
+    .main-nav{display:flex;align-items:center;gap:clamp(12px,2vw,28px)}
+    .main-nav a{font-size:12px;color:#e2ebf8;white-space:nowrap;transition:.2s}
+    .main-nav a:hover{color:var(--cyan);text-shadow:0 0 12px var(--cyan)}
+    .login-link{border:1px solid var(--blue);border-radius:30px;padding:11px 18px;box-shadow:0 0 14px #008cff55;white-space:nowrap;font-size:12px;font-weight:bold}
+    .menu-toggle{display:none;background:transparent;border:1px solid var(--blue);color:white;border-radius:8px;padding:9px 12px;font-size:20px}
+    .hero{min-height:590px;display:grid;grid-template-columns:minmax(300px,.95fr) minmax(350px,1.5fr) minmax(190px,.62fr);align-items:center;gap:20px;padding:42px 5%;position:relative;overflow:hidden;border-bottom:1px solid #078bff}
+    .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#020817 0%,#020817d9 28%,#02081730 60%,#020817b5 100%),url("assets/images/arcon_planet.png") center/cover no-repeat;opacity:.88;z-index:0}
+    .hero-copy,.hero-art,.hero-features{position:relative;z-index:1}
+    .eyebrow{font-size:10px;letter-spacing:5px;color:#e9f6ff;margin-bottom:15px}
+    .hero h1{font-size:clamp(48px,6vw,82px);line-height:.9;letter-spacing:2px;text-shadow:0 4px 20px #000}
+    .hero h1 span{display:block;color:var(--cyan);font-size:.48em;letter-spacing:7px;margin-top:13px}
+    .hero-tagline{font-size:clamp(20px,2.3vw,30px);font-weight:800;line-height:1.15;margin:23px 0 12px}
+    .hero-tagline em{font-style:normal;color:var(--cyan)}
+    .hero-copy p{max-width:480px;color:#d6e3f3;font-size:14px;line-height:1.65}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:23px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 19px;border-radius:28px;font-weight:bold;font-size:12px;border:1px solid var(--blue);transition:.25s}
+    .btn-primary{background:linear-gradient(110deg,#087cff,#00cfff);box-shadow:0 0 20px #008cff75}
+    .btn-outline{background:#03142bba}
+    .btn:hover{transform:translateY(-3px);box-shadow:0 0 25px #00bfff99}
+    .hero-art{display:flex;align-items:center;justify-content:center;min-width:0}
+    .hero-art img{width:min(100%,700px);height:auto;object-fit:contain;filter:drop-shadow(0 0 22px #007dff85);mask-image:radial-gradient(ellipse at center,#000 55%,#000b 75%,transparent 100%)}
+    .hero-features{padding:17px 15px;border-left:1px solid #0a9fff88;background:linear-gradient(90deg,#03142b9c,#03142b45)}
+    .hero-features li{list-style:none;font-size:13px;margin:13px 0;display:flex;gap:10px;align-items:center}
+    .tick{color:var(--cyan);font-size:18px;text-shadow:0 0 10px var(--cyan)}
+    .hero-side-brand{margin-top:24px;border-top:1px solid #08aaff66;padding-top:15px}
+    .hero-side-brand strong{display:block;color:var(--gold);font-size:26px;font-style:italic}
+    .hero-side-brand span{font-size:12px;color:#e5edf8}
+    .section{padding:54px 4.5%}
+    .section-heading{text-align:center;margin-bottom:28px}
+    .section-heading small{font-size:10px;letter-spacing:4px;color:var(--cyan)}
+    .section-heading h2{font-size:clamp(25px,3vw,36px);margin:7px 0 5px}
+    .section-heading p{font-size:13px;color:var(--muted)}
+    .projects-section{padding-top:25px;background:linear-gradient(180deg,#02081700,#04152b88 50%,#02081700)}
+    .project-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:13px}
+    .project-card{min-width:0;overflow:hidden;border:1px solid #168fff;border-radius:13px;background:linear-gradient(150deg,#0a2b52,#020b1c 75%);box-shadow:0 0 15px #007dff30;transition:.25s}
+    .project-card:hover{transform:translateY(-6px);border-color:var(--cyan);box-shadow:0 0 24px #008cff70}
+    .project-visual{height:118px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 45%,#1266b7,#03142d 65%,#010817)}
+    .project-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 40%,#00d9ff22)}
+    .project-symbol{font-size:57px;color:#c9efff;text-shadow:0 0 15px #00aaff,0 0 30px #006cff;z-index:1}
+    .project-card:nth-child(3) .project-visual{background:radial-gradient(circle,#3b167e,#07102d 70%)}
+    .project-card:nth-child(4) .project-visual{background:radial-gradient(circle,#13568b,#061126 70%)}
+    .project-card:nth-child(5) .project-visual{background:radial-gradient(circle,#142f8d,#030b20 70%)}
+    .project-card:nth-child(6) .project-visual{background:radial-gradient(circle,#075a83,#020b1c 70%)}
+    .project-content{text-align:center;padding:12px 10px 14px}
+    .project-content h3{font-size:15px;margin-bottom:5px}
+    .project-content strong{display:block;color:var(--gold);font-size:11px;margin-bottom:8px}
+    .project-content p{font-size:11px;line-height:1.45;color:#c3d2e6;min-height:48px}
+    .status{display:inline-block;font-size:10px;font-weight:bold;border-radius:20px;padding:5px 10px;margin:9px 0;background:#12304a;color:#ccecff;border:1px solid #168fff}
+    .project-more{display:block;font-size:11px;font-weight:bold;background:#020817a8;border-radius:20px;padding:7px;margin-top:2px}
+    .lower-grid{display:grid;grid-template-columns:1.2fr 1fr .7fr;gap:16px;align-items:stretch}
+    .info-panel{border:1px solid #087dce;border-radius:15px;background:linear-gradient(145deg,#082344e8,#020a19f5);padding:22px;box-shadow:0 0 20px #007dff20}
+    .info-panel h3{font-size:23px;margin-bottom:8px}
+    .info-panel h3 span{color:var(--cyan)}
+    .info-panel p{color:#c1d0e1;font-size:13px;line-height:1.6}
+    .web-list{margin-top:13px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .web-list span{font-size:11px;color:#dcecff}
+    .web-list span:before{content:"✓";color:var(--cyan);font-weight:bold;margin-right:7px}
+    .panel-link{display:inline-block;margin-top:16px;color:var(--cyan);font-size:12px;font-weight:bold}
+    .progress-list{margin-top:17px}
+    .progress-row{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin:13px 0 6px}
+    .progress-track{height:8px;border-radius:20px;background:#142b48;overflow:hidden}
+    .progress-fill{height:100%;width:100%;background:linear-gradient(90deg,#087cff,#00e5ff);border-radius:20px;opacity:.85}
+    .benefits{display:grid;gap:15px}
+    .benefit{display:flex;gap:12px;align-items:center;font-size:12px}
+    .benefit b{font-size:23px;color:var(--cyan);width:28px;text-align:center}
+    .gold-note{margin-top:20px;color:var(--gold);font-weight:bold;font-style:italic;text-align:center;font-size:15px}
+    .services-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .service{padding:20px;border:1px solid #087dce;border-radius:12px;background:#06172c;text-align:center}
+    .service .symbol{font-size:30px;color:var(--cyan)}
+    .service h3{font-size:15px;margin:9px 0}
+    .service p{font-size:12px;color:var(--muted);line-height:1.5}
+    .contact{padding:55px 20px;text-align:center;border:1px solid #087dce;border-radius:16px;background:radial-gradient(circle at top,#0a3157,#020b1b 75%);max-width:900px;margin:auto}
+    .contact h2{font-size:30px;margin-bottom:10px}
+    .contact p{color:var(--muted);font-size:14px;margin-bottom:22px}
+    footer{padding:26px 4%;border-top:1px solid #087dce;background:#010611;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .footer-brand{display:flex;align-items:center;gap:12px}
+    .footer-brand .brand-mark{width:45px;height:45px;font-size:27px}
+    .footer-brand strong{letter-spacing:3px;font-size:19px}
+    .footer-brand small{display:block;color:var(--cyan);letter-spacing:3px;font-size:9px;margin-top:3px}
+    .footer-motto{font-size:13px;font-style:italic;color:#e4edf9}
+    .footer-tag{font-size:14px;color:var(--cyan);font-weight:bold}
+
+    .project-detail-section{background:linear-gradient(180deg,#04152b88,#020817 85%);border-top:1px solid #087dce;border-bottom:1px solid #087dce}
+    .detail-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(230px,.7fr);gap:18px;max-width:1180px;margin:auto}
+    .detail-kicker{color:var(--gold);font-size:10px;letter-spacing:3px;margin-bottom:12px}
+    .detail-main h3{font-size:clamp(24px,3vw,34px);margin-bottom:12px}.detail-main h3 span{color:var(--cyan)}
+    .detail-main h4{margin:25px 0 13px;color:var(--cyan);font-size:16px}
+    .detail-modules{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .detail-modules div{padding:14px;border:1px solid #087dce;border-radius:10px;background:#031329}
+    .detail-modules b{display:block;color:var(--cyan);font-size:23px;margin-bottom:7px}
+    .detail-modules strong{display:block;font-size:13px;margin-bottom:5px}
+    .detail-modules small{display:block;color:var(--muted);font-size:11px;line-height:1.45}
+    .detail-note{margin-top:15px;font-size:11px!important;color:#9fb5ce!important}
+    .detail-side{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .detail-orb{width:112px;height:112px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--cyan);font-size:72px;font-weight:900;text-shadow:0 0 20px var(--cyan);box-shadow:0 0 30px #008cff66,inset 0 0 25px #008cff44;margin-bottom:18px}
+    .detail-side h3{font-size:23px}.detail-side>strong{font-size:10px;letter-spacing:3px;color:var(--gold);margin:7px 0 15px}.detail-side p{font-size:12px;color:var(--muted);line-height:1.6}
+    @media(max-width:760px){.detail-layout{grid-template-columns:1fr}.detail-modules{grid-template-columns:1fr 1fr}}
+    @media(max-width:430px){.detail-modules{grid-template-columns:1fr}}
+    @media(max-width:1100px){.hero{grid-template-columns:1fr 1.2fr}.hero-features{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 25px;border-left:0;border-top:1px solid #0a9fff88}.hero-features li{margin:5px 0}.hero-side-brand{margin:0 0 0 auto;border:0;padding:0}.project-grid{grid-template-columns:repeat(3,1fr)}.lower-grid{grid-template-columns:1fr 1fr}.benefits-panel{grid-column:1/-1}.benefits{grid-template-columns:repeat(4,1fr)}}
+    @media(max-width:760px){.site-header{height:auto;min-height:72px;padding:10px 5%;flex-wrap:wrap}.brand-mark{width:46px;height:46px;font-size:29px}.brand-name{font-size:21px}.menu-toggle{display:block;margin-left:auto}.main-nav{display:none;order:3;width:100%;padding:12px 0 7px;flex-direction:column;align-items:flex-start;gap:0}.main-nav.open{display:flex}.main-nav a{padding:11px 3px;width:100%;border-top:1px solid #ffffff12}.login-link{display:none}.hero{grid-template-columns:1fr;min-height:0;padding:50px 6% 35px;text-align:center}.hero:before{background:linear-gradient(180deg,#020817e8,#0208178c),url("assets/images/arcon_planet.png") center/cover}.hero-copy p{margin:auto}.hero-actions{justify-content:center}.hero-art{grid-row:2}.hero-art img{width:min(100%,540px)}.hero-features{grid-column:auto;justify-content:center;text-align:left}.hero-side-brand{margin-left:0}.section{padding:42px 5%}.project-grid{grid-template-columns:repeat(2,1fr)}.lower-grid{grid-template-columns:1fr}.benefits-panel{grid-column:auto}.benefits{grid-template-columns:1fr 1fr}.services-strip{grid-template-columns:1fr 1fr}footer{justify-content:center;text-align:center}.footer-motto{width:100%;order:3}}
+    @media(max-width:430px){.project-grid{grid-template-columns:1fr 1fr;gap:9px}.project-visual{height:90px}.project-symbol{font-size:43px}.project-content{padding:10px 7px}.project-content h3{font-size:13px}.project-content p{font-size:10px}.services-strip{grid-template-columns:1fr}.hero h1{font-size:52px}.hero h1 span{letter-spacing:4px}.benefits{grid-template-columns:1fr}}
+  
+/* ARCON AI assistant */
+.arcon-ai-launcher{position:fixed;right:24px;bottom:24px;z-index:1200}
+.arcon-ai-launcher button{display:flex;align-items:center;gap:10px;border:1px solid #00dfff;border-radius:40px;padding:10px 18px 10px 10px;background:linear-gradient(120deg,#061a35,#073e68);color:#f4f8ff;font-weight:800;letter-spacing:1px;box-shadow:0 0 24px #00bfff70;cursor:pointer}
+.ai-launcher-orb{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#087cff,#00e5ff);color:#00152b;font-size:22px}
+.arcon-ai-panel{position:fixed;right:24px;bottom:88px;width:min(380px,calc(100vw - 28px));height:min(570px,calc(100vh - 120px));z-index:1201;display:none;flex-direction:column;overflow:hidden;border:1px solid #00bfff;border-radius:18px;background:linear-gradient(160deg,#071a34,#020916 75%);box-shadow:0 0 38px #008cff55,0 18px 55px #000b}
+.arcon-ai-panel.open{display:flex}
+.arcon-ai-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;background:linear-gradient(110deg,#073a69,#06152b);border-bottom:1px solid #087dba}
+.arcon-ai-brand{display:flex;align-items:center;gap:11px}
+.arcon-ai-symbol{width:40px;height:40px;display:grid;place-items:center;border:1px solid #00e5ff;border-radius:50%;color:#00e5ff;font-size:24px;box-shadow:0 0 14px #00dfff55}
+.arcon-ai-brand strong{display:block;font-size:15px;letter-spacing:2px}
+.arcon-ai-brand small{display:block;margin-top:3px;color:#72dfff;font-size:9px;letter-spacing:2px}
+.arcon-ai-close{border:0;background:transparent;color:#eaf8ff;font-size:29px;cursor:pointer}
+.arcon-ai-status{padding:10px 17px;color:#9fb8d2;font-size:11px;border-bottom:1px solid #12304c}
+.arcon-ai-status span{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ffc542;margin-right:7px;box-shadow:0 0 8px #ffc542}
+.arcon-ai-messages{flex:1;overflow-y:auto;padding:17px;display:flex;flex-direction:column;gap:12px}
+.arcon-ai-message{max-width:91%;padding:12px 14px;border-radius:14px;font-size:13px;line-height:1.55;white-space:pre-wrap}
+.arcon-ai-message.bot{align-self:flex-start;background:#0b2745;border:1px solid #14527c;color:#eaf5ff;border-bottom-left-radius:4px}
+.arcon-ai-message.user{align-self:flex-end;background:linear-gradient(120deg,#075c9b,#087fc4);color:white;border-bottom-right-radius:4px}
+.arcon-ai-suggestions{display:flex;flex-wrap:wrap;gap:7px;padding:0 14px 12px}
+.arcon-ai-suggestions button{border:1px solid #087fba;border-radius:20px;padding:7px 10px;background:#061b32;color:#9deaff;font-size:10px;cursor:pointer}
+.arcon-ai-form{display:flex;gap:8px;padding:12px;border-top:1px solid #123b5b;background:#041225}
+.arcon-ai-form input{flex:1;min-width:0;border:1px solid #174d70;border-radius:24px;padding:12px 14px;background:#020b18;color:#fff;outline:none;font-size:13px}
+.arcon-ai-form input:focus{border-color:#00dfff}
+.arcon-ai-form button{width:42px;height:42px;border:0;border-radius:50%;background:linear-gradient(135deg,#087cff,#00dfff);color:#00152b;font-size:19px;font-weight:bold;cursor:pointer}
+.arcon-ai-note{text-align:center;padding:0 8px 10px;color:#7893ad;font-size:9px}
+@media(max-width:520px){.arcon-ai-launcher{right:14px;bottom:14px}.arcon-ai-panel{right:14px;bottom:76px;height:min(570px,calc(100vh - 96px))}}
+
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#inicio" aria-label="ARCON Corporation, inicio">
+    <div class="brand-mark">A</div><div><div class="brand-name">ARCON</div><div class="brand-sub">CORPORATION</div></div>
+  </a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  <nav class="main-nav" id="mainNav">
+    <a href="#inicio">⌂ Inicio</a><a href="#nosotros">ⓘ Sobre ARCON</a><a href="#proyectos">▦ Nuestros Proyectos</a><a href="#servicios">⚙ Servicios</a><a href="#tecnologia">▣ Tecnología</a><a href="#noticias">▤ Noticias</a><a href="#contacto">✉ Contacto</a>
+  </nav>
+  <a class="login-link" href="#contacto">♙ Iniciar Sesión</a>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="hero-copy">
+    <div class="eyebrow">INNOVACIÓN · TECNOLOGÍA · FUTURO</div>
+    <h1>ARCON<span>CORPORATION</span></h1>
+    <div class="hero-tagline">Construimos hoy la <em>tecnología del mañana</em></div>
+    <p>Desarrollamos software, sistemas y soluciones digitales para un mundo más conectado, seguro e inteligente.</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="#proyectos">🚀 Explorar nuestros proyectos →</a><a class="btn btn-outline" href="#nosotros">▶ Ver presentación</a></div>
+  </div>
+  <div class="hero-art"><img src="assets/images/arcon_planet.png" alt="Planeta tecnológico y emblema de ARCON"></div>
+  <aside class="hero-features">
+    <ul>
+      <li><span class="tick">✓</span> Desarrollo de Software</li><li><span class="tick">✓</span> Páginas Web</li><li><span class="tick">✓</span> ARCON VPN</li><li><span class="tick">✓</span> APOLO MUSIC</li><li><span class="tick">✓</span> Servidores y Hosting</li><li><span class="tick">✓</span> Inteligencia Artificial</li>
+    </ul>
+    <div class="hero-side-brand"><strong>ARCON 2.0</strong><span>Un ecosistema digital completo</span></div>
+  </aside>
+</section>
+
+<section class="section projects-section" id="proyectos">
+  <div class="section-heading"><small>ECOSISTEMA ARCON</small><h2>Nuestros Proyectos</h2><p>Un ecosistema integrado de soluciones tecnológicas</p></div>
+  <div class="project-grid">
+    <article class="project-card"><div class="project-visual"><div class="project-symbol">▣</div></div><div class="project-content"><h3>ARCON 2.0</h3><strong> Ecosistema Digital</strong><p>Plataforma integral con herramientas y módulos conectados.</p><span class="status">En desarrollo</span><a class="project-more" href="#arcon20">Ver detalles →</a></div></article>
+    <article class="project-card"><div class="project-visual"><div class="project-symbol">♢</div></div><div class="project-content"><h3>ARCON VPN</h3><strong>Conexión Segura</strong><p>Concepto de servicio para navegación y conexión privada.</p><span class="status">En desarrollo</span><a class="project-more" href="#arconvpn">Ver detalles →</a></div></article>
+    <article class="project-card"><div class="project-visual"><div class="project-symbol">♫</div></div><div class="project-content"><h3>APOLO MUSIC</h3><strong>Plataforma Musical</strong><p>Herramientas para artistas, distribución y gestión musical.</p><span class="status">En desarrollo</span><a class="project-more" href="#apolomusic">Ver detalles →</a></div></article>
+    <article class="project-card"><div class="project-visual"><div class="project-symbol">▥</div></div><div class="project-content"><h3>Hosting &amp; VPS</h3><strong>Infraestructura en la nube</strong><p>Soluciones de alojamiento e infraestructura digital.</p><span class="status">Consultar disponibilidad</span><a class="project-more" href="#hostingvps">Ver detalles →</a></div></article>
+    <article class="project-card"><div class="project-visual"><div class="project-symbol">✧</div></div><div class="project-content"><h3>Inteligencia Artificial</h3><strong>Automatización inteligente</strong><p>Investigación y desarrollo de herramientas inteligentes.</p><span class="status">En desarrollo</span><a class="project-more" href="#inteligenciaartificial">Ver detalles →</a></div></article>
+    <article class="project-card"><div class="project-visual"><div class="project-symbol">&lt;/&gt;</div></div><div class="project-content"><h3>Desarrollo Web</h3><strong>Presencia Digital</strong><p>Páginas web modernas, adaptables y diseñadas a medida.</p><span class="status">Servicio disponible</span><a class="project-more" href="#desarrolloweb">Ver detalles →</a></div></article>
+  </div>
+</section>
+
+
+<section class="section project-detail-section" id="arcon20">
+  <div class="section-heading"><small>PROYECTO PRINCIPAL · ARCON CORPORATION</small><h2>ARCON 2.0</h2><p>Un ecosistema digital para reunir herramientas, módulos y operaciones en un mismo entorno.</p></div>
+  <div class="detail-layout">
+    <div class="detail-main info-panel">
+      <div class="detail-kicker">PLATAFORMA INTEGRAL</div>
+      <h3>Una plataforma. <span>Múltiples soluciones.</span></h3>
+      <p>ARCON 2.0 es el entorno de software desde el que se organizan y conectan diferentes herramientas del ecosistema ARCON. Su objetivo es facilitar el acceso a módulos de trabajo, administrar información y reunir funciones en una experiencia coherente.</p>
+      <h4>Módulos y áreas del ecosistema</h4>
+      <div class="detail-modules">
+        <div><b>◉</b><strong>Personas</strong><small>Gestión de perfiles y registros.</small></div>
+        <div><b>▤</b><strong>Biblioteca</strong><small>Organización de recursos y contenidos.</small></div>
+        <div><b>♫</b><strong>APOLO MUSIC</strong><small>Herramientas para gestión y distribución musical.</small></div>
+        <div><b>▣</b><strong>Agenda</strong><small>Organización de actividades y tareas.</small></div>
+        <div><b>◎</b><strong>Cámara y galería</strong><small>Funciones para capturar y organizar imágenes.</small></div>
+        <div><b>⚙</b><strong>Configuración</strong><small>Preferencias y opciones del entorno.</small></div>
+      </div>
+      <p class="detail-note">La disponibilidad de cada módulo depende de la versión instalada y de su etapa de desarrollo.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="mailto:maduroalcantaraempresasarcon@gmail.com?subject=Informaci%C3%B3n%20sobre%20ARCON%202.0">Solicitar información →</a><a class="btn btn-outline" href="#proyectos">Volver a proyectos</a></div>
+    </div>
+    <aside class="info-panel detail-side"><div class="detail-orb">A</div><h3>ARCON 2.0</h3><strong>ECOSISTEMA DIGITAL</strong><p>Diseñado para crecer mediante módulos conectados y nuevas soluciones tecnológicas.</p><span class="status">En desarrollo</span></aside>
+  </div>
+</section>
+
+<section class="section project-detail-section" id="arconvpn">
+  <div class="section-heading"><small>PROYECTO TECNOLÓGICO · ARCON CORPORATION</small><h2>ARCON VPN</h2><p>Concepto de solución para conexiones privadas y protección de la comunicación digital.</p></div>
+  <div class="detail-layout">
+    <div class="detail-main info-panel">
+      <div class="detail-kicker">CONEXIÓN Y PRIVACIDAD</div>
+      <h3>Tu conexión, <span>con mayor control.</span></h3>
+      <p>ARCON VPN es una iniciativa en desarrollo dentro del ecosistema ARCON, orientada a explorar una solución de conexión privada. El proyecto contempla estudiar mecanismos de protección del tráfico de datos, privacidad y acceso seguro a recursos digitales.</p>
+      <h4>Áreas contempladas para el proyecto</h4>
+      <div class="detail-modules">
+        <div><b>◇</b><strong>Privacidad</strong><small>Enfoque en reducir la exposición de la actividad de conexión.</small></div>
+        <div><b>⌑</b><strong>Conexión segura</strong><small>Evaluación de protocolos y prácticas de comunicación protegida.</small></div>
+        <div><b>◎</b><strong>Acceso controlado</strong><small>Diseño de opciones para administrar conexiones y usuarios.</small></div>
+        <div><b>▤</b><strong>Administración</strong><small>Planificación de herramientas para gestionar el servicio.</small></div>
+        <div><b>ϟ</b><strong>Rendimiento</strong><small>Estudio de estabilidad y experiencia de uso.</small></div>
+        <div><b>⚙</b><strong>Integración ARCON</strong><small>Posible integración futura con otros servicios del ecosistema.</small></div>
+      </div>
+      <p class="detail-note">ARCON VPN se encuentra en etapa de desarrollo conceptual. No se ofrece actualmente como servicio VPN activo ni se garantiza protección o anonimato hasta que exista una versión implementada y verificada.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="mailto:maduroalcantaraempresasarcon@gmail.com?subject=Informaci%C3%B3n%20sobre%20ARCON%20VPN">Solicitar información →</a><a class="btn btn-outline" href="#proyectos">Volver a proyectos</a></div>
+    </div>
+    <aside class="info-panel detail-side"><div class="detail-orb">◇</div><h3>ARCON VPN</h3><strong>CONEXIÓN PRIVADA</strong><p>Una iniciativa tecnológica enfocada en privacidad, administración y comunicación segura.</p><span class="status">En desarrollo</span></aside>
+  </div>
+</section>
+
+
+<section class="section project-detail-section" id="apolomusic">
+  <div class="section-heading"><small>PROYECTO MUSICAL · ARCON CORPORATION</small><h2>APOLO MUSIC CENTER</h2><p>Un entorno digital para organizar el trabajo musical, acompañar a los artistas y gestionar lanzamientos.</p></div>
+  <div class="detail-layout">
+    <div class="detail-main info-panel">
+      <span class="status">En desarrollo</span>
+      <h3><span>La música,</span> de la creación a la distribución.</h3>
+      <p>APOLO MUSIC CENTER forma parte del ecosistema ARCON. Reúne herramientas de gestión para artistas y proyectos musicales, con un flujo de trabajo pensado para preparar, organizar y dar seguimiento a sus lanzamientos.</p>
+      <h3 class="detail-subtitle">Áreas de trabajo</h3>
+      <div class="detail-features">
+        <div class="benefit"><b>♫</b><span><strong>Gestión de artistas</strong><br>Organización de perfiles y proyectos musicales.</span></div>
+        <div class="benefit"><b>▣</b><span><strong>Distribución musical</strong><br>Preparación y seguimiento de lanzamientos.</span></div>
+        <div class="benefit"><b>▤</b><span><strong>APOLO MUSIC MANAGER</strong><br>Herramientas para administrar el catálogo y el trabajo musical.</span></div>
+        <div class="benefit"><b>✧</b><span><strong>APOLO SOCIAL STUDIO</strong><br>Apoyo para crear y organizar contenido promocional.</span></div>
+      </div>
+      <p class="detail-disclaimer">Las funciones y la disponibilidad dependen de la versión instalada y de la etapa de desarrollo de cada módulo.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="mailto:maduroalcantaraempresasarcon@gmail.com?subject=Informaci%C3%B3n%20sobre%20APOLO%20MUSIC">Solicitar información →</a><a class="btn btn-outline" href="#proyectos">Volver a proyectos</a></div>
+    </div>
+    <aside class="info-panel detail-side"><div class="detail-orb">♫</div><h3>APOLO MUSIC</h3><strong>PLATAFORMA MUSICAL</strong><p>Una solución del ecosistema ARCON para impulsar la organización y gestión de proyectos musicales.</p><span class="status">En desarrollo</span></aside>
+  </div>
+</section>
+
+<section class="section" id="tecnologia">
+  <div class="lower-grid">
+    <article class="info-panel"><h3><span>&lt;/&gt;</span> Desarrollo Web</h3><h3 style="color:var(--cyan);font-size:18px">Creamos tu presencia en Internet</h3><p>Diseñamos y desarrollamos páginas web profesionales, adaptadas a tus necesidades, con tecnología moderna, diseño actual y enfoque en seguridad.</p><div class="web-list"><span>Sitios web corporativos</span><span>Tiendas en línea</span><span>Paneles y sistemas web</span><span>Diseño personalizado</span></div><a class="panel-link" href="#contacto">Solicitar proyecto →</a></article>
+    <article class="info-panel"><h3><span>Nuestro enfoque</span></h3><p>Soluciones tecnológicas en evolución y nuevos lanzamientos.</p><div class="progress-list"><div class="progress-row"><span>ARCON 2.0</span><b>En desarrollo</b></div><div class="progress-track"><div class="progress-fill"></div></div><div class="progress-row"><span>APOLO MUSIC</span><b>En desarrollo</b></div><div class="progress-track"><div class="progress-fill"></div></div><div class="progress-row"><span>Soluciones Web</span><b>Servicio</b></div><div class="progress-track"><div class="progress-fill"></div></div></div></article>
+    <aside class="info-panel benefits-panel"><div class="benefits"><div class="benefit"><b>◇</b><span>Seguridad y privacidad</span></div><div class="benefit"><b>ϟ</b><span>Rendimiento y eficiencia</span></div><div class="benefit"><b>☁</b><span>Escalabilidad</span></div><div class="benefit"><b>◎</b><span>Soporte y acompañamiento</span></div></div><div class="gold-note">ARCON… Innovación sin límites</div></aside>
+  </div>
+</section>
+
+
+<section class="section project-detail-section" id="hostingvps">
+  <div class="section-heading"><small>INFRAESTRUCTURA DIGITAL · ARCON CORPORATION</small><h2>HOSTING &amp; VPS</h2><p>Infraestructura tecnológica para alojar proyectos digitales y acompañar su crecimiento.</p></div>
+  <div class="detail-layout">
+    <article class="info-panel detail-main">
+      <h3>Soluciones de alojamiento e infraestructura</h3>
+      <p>El proyecto Hosting &amp; VPS contempla servicios de alojamiento web y servidores virtuales privados para sitios, aplicaciones y plataformas que necesitan una base tecnológica confiable.</p>
+      <div class="benefits">
+        <div class="benefit"><b>⌂</b><span><strong>Hosting web</strong><br>Alojamiento para páginas y sitios web.</span></div>
+        <div class="benefit"><b>▣</b><span><strong>Servidores VPS</strong><br>Entornos virtuales para proyectos y aplicaciones.</span></div>
+        <div class="benefit"><b>☁</b><span><strong>Infraestructura en la nube</strong><br>Recursos escalables según las necesidades.</span></div>
+        <div class="benefit"><b>◇</b><span><strong>Administración y seguridad</strong><br>Orientación sobre configuración, mantenimiento y protección.</span></div>
+      </div>
+      <p class="gold-note">Disponibilidad, características y planes: próximamente.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="mailto:maduroalcantaraempresasarcon@gmail.com?subject=Consulta%20sobre%20Hosting%20y%20VPS">Consultar disponibilidad →</a><a class="btn btn-outline" href="#proyectos">Volver a proyectos</a></div>
+    </article>
+    <aside class="info-panel detail-side"><div class="detail-orb">☁</div><h3>HOSTING &amp; VPS</h3><strong>INFRAESTRUCTURA EN LA NUBE</strong><p>Una línea de soluciones de ARCON CORPORATION para alojar y respaldar proyectos digitales.</p><span class="status">Próximamente</span></aside>
+  </div>
+</section>
+
+
+<section class="section project-detail-section" id="inteligenciaartificial">
+  <div class="section-heading"><small>INNOVACIÓN INTELIGENTE · ARCON CORPORATION</small><h2>INTELIGENCIA ARTIFICIAL</h2><p>Investigación y desarrollo de soluciones inteligentes para apoyar procesos, analizar información y facilitar tareas.</p></div>
+  <div class="detail-layout">
+    <article class="info-panel detail-main">
+      <div class="detail-kicker">AUTOMATIZACIÓN INTELIGENTE</div>
+      <h3>Tecnología que transforma ideas. <span>Soluciones con propósito.</span></h3>
+      <p>En ARCON CORPORATION exploramos el uso de inteligencia artificial para crear herramientas digitales que ayuden a las personas y organizaciones a trabajar de forma más eficiente. Cada solución se define según las necesidades, los datos disponibles y el alcance de cada proyecto.</p>
+      <h4>Líneas de desarrollo</h4>
+      <div class="detail-modules">
+        <div><b>✧</b><strong>Asistentes inteligentes</strong><small>Interfaces conversacionales para orientar y apoyar tareas.</small></div>
+        <div><b>⚙</b><strong>Automatización</strong><small>Apoyo en procesos repetitivos y flujos de trabajo.</small></div>
+        <div><b>⌕</b><strong>Análisis de información</strong><small>Organización y consulta de datos para facilitar su comprensión.</small></div>
+        <div><b>▣</b><strong>Integración de sistemas</strong><small>Conexión de funciones inteligentes con aplicaciones y plataformas.</small></div>
+        <div><b>◇</b><strong>Herramientas a medida</strong><small>Funciones diseñadas según los objetivos de cada proyecto.</small></div>
+        <div><b>◎</b><strong>Investigación y evolución</strong><small>Evaluación de tecnologías y mejora continua de las soluciones.</small></div>
+      </div>
+      <p class="detail-note">Las capacidades, condiciones y disponibilidad se determinan según cada proyecto. La inteligencia artificial funciona como apoyo y requiere supervisión humana.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="mailto:maduroalcantaraempresasarcon@gmail.com?subject=Consulta%20sobre%20Inteligencia%20Artificial">Solicitar información →</a><a class="btn btn-outline" href="#proyectos">Volver a proyectos</a></div>
+    </article>
+    <aside class="info-panel detail-side"><div class="detail-orb">✧</div><h3>INTELIGENCIA ARTIFICIAL</h3><strong>AUTOMATIZACIÓN INTELIGENTE</strong><p>Una línea de innovación de ARCON CORPORATION dedicada a explorar y desarrollar herramientas inteligentes.</p><span class="status">En desarrollo</span></aside>
+  </div>
+</section>
+
+
+
+<section class="section project-detail-section" id="desarrolloweb">
+  <div class="section-heading"><small>SOLUCIONES DIGITALES · ARCON CORPORATION</small><h2>DESARROLLO WEB</h2><p>Diseño y desarrollo de páginas web modernas para dar presencia digital a empresas, marcas y proyectos.</p></div>
+  <div class="detail-layout">
+    <article class="info-panel detail-main">
+      <div class="detail-kicker">PRESENCIA DIGITAL</div>
+      <h3>Tu proyecto en Internet. <span>Con identidad propia.</span></h3>
+      <p>En ARCON CORPORATION diseñamos y desarrollamos páginas web adaptadas a las necesidades de cada proyecto, con una presentación profesional, navegación clara y una experiencia que se ajusta a computadoras, tabletas y teléfonos.</p>
+      <h4>Soluciones de desarrollo web</h4>
+      <div class="detail-modules">
+        <div><b>▣</b><strong>Sitios corporativos</strong><small>Páginas profesionales para empresas y organizaciones.</small></div>
+        <div><b>▤</b><strong>Tiendas en línea</strong><small>Espacios digitales para presentar productos y servicios.</small></div>
+        <div><b>&lt;/&gt;</b><strong>Diseño personalizado</strong><small>Estructura visual adaptada a la identidad de cada marca.</small></div>
+        <div><b>▱</b><strong>Diseño adaptable</strong><small>Experiencia optimizada para móviles, tabletas y computadoras.</small></div>
+        <div><b>⚙</b><strong>Sistemas web</strong><small>Paneles y herramientas digitales según el alcance del proyecto.</small></div>
+        <div><b>◇</b><strong>Soporte y mejoras</strong><small>Acompañamiento y evolución de la solución desarrollada.</small></div>
+      </div>
+      <p class="detail-note">Cada proyecto se evalúa según sus características, funcionalidades y necesidades. Los tiempos y costos se determinan mediante consulta.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="mailto:maduroalcantaraempresasarcon@gmail.com?subject=Solicitud%20de%20desarrollo%20web">Solicitar un proyecto →</a><a class="btn btn-outline" href="#proyectos">Volver a proyectos</a></div>
+    </article>
+    <aside class="info-panel detail-side"><div class="detail-orb">&lt;/&gt;</div><h3>DESARROLLO WEB</h3><strong>PRESENCIA DIGITAL</strong><p>Diseño, desarrollo y soluciones digitales a medida para llevar cada idea a Internet.</p><span class="status">Servicio disponible</span></aside>
+  </div>
+</section>
+
+<section class="section" id="servicios">
+  <div class="section-heading"><small>ARCON TECHNOLOGY</small><h2>Servicios y soluciones</h2><p>Tecnología diseñada alrededor de las necesidades de cada proyecto</p></div>
+  <div class="services-strip">
+    <article class="service"><div class="symbol">⌨</div><h3>Software a medida</h3><p>Aplicaciones y sistemas adaptados a cada operación.</p></article>
+    <article class="service"><div class="symbol">▣</div><h3>Sistemas empresariales</h3><p>Herramientas de gestión, ventas, clientes y administración.</p></article>
+    <article class="service"><div class="symbol">⚙</div><h3>Automatización</h3><p>Optimización de procesos y tareas repetitivas.</p></article>
+    <article class="service"><div class="symbol">◉</div><h3>Soluciones digitales</h3><p>Integración tecnológica para empresas y emprendedores.</p></article>
+  </div>
+</section>
+
+<section class="section" id="nosotros">
+  <div class="contact"><div class="section-heading"><small>ARCON CORPORATION</small><h2>Innovación que conecta</h2></div><p>Construimos herramientas digitales, desarrollamos sistemas y exploramos nuevas tecnologías para impulsar ideas y negocios.</p><a class="btn btn-outline" href="#proyectos">Conocer nuestros proyectos →</a></div>
+</section>
+
+<section class="section" id="noticias">
+  <div class="contact"><div class="section-heading"><small>ACTUALIDAD ARCON</small><h2>Noticias y novedades</h2></div><p>Próximamente compartiremos anuncios, actualizaciones y nuevos lanzamientos de nuestro ecosistema tecnológico.</p></div>
+</section>
+
+<section class="section" id="contacto">
+  <div class="contact"><div class="section-heading"><small>CONTACTO</small><h2>¿Tienes un proyecto?</h2></div><p>Cuéntanos qué solución tecnológica necesitas. Podemos estudiar tu idea y conversar sobre su desarrollo.</p><a class="btn btn-primary" href="mailto:maduroalcantaraempresasarcon@gmail.com?subject=Proyecto%20para%20ARCON%20Corporation">✉ Contactar a ARCON</a></div>
+</section>
+</main>
+
+<footer>
+  <a class="footer-brand" href="#inicio"><div class="brand-mark">A</div><div><strong>ARCON</strong><small>CORPORATION</small></div></a>
+  <div class="footer-motto">Innovación que conecta, tecnología que impulsa.</div>
+  <div class="footer-tag">ARCON 2.0 · El futuro, hoy.</div>
+</footer>
+
+
+<!-- ARCON AI: asistente web -->
+<div class="arcon-ai-launcher" id="arconAiLauncher">
+  <button type="button" id="arconAiOpen" aria-label="Abrir asistente ARCON AI">
+    <span class="ai-launcher-orb">✦</span><span>ARCON AI</span>
+  </button>
+</div>
+<section class="arcon-ai-panel" id="arconAiPanel" aria-label="Asistente ARCON AI" aria-hidden="true">
+  <header class="arcon-ai-header">
+    <div class="arcon-ai-brand">
+      <div class="arcon-ai-symbol">✦</div>
+      <div><strong>ARCON AI</strong><small>ASISTENTE VIRTUAL</small></div>
+    </div>
+    <button type="button" class="arcon-ai-close" id="arconAiClose" aria-label="Cerrar asistente">×</button>
+  </header>
+  <div class="arcon-ai-status"><span></span> Asistente de orientación disponible</div>
+  <div class="arcon-ai-messages" id="arconAiMessages" aria-live="polite">
+    <div class="arcon-ai-message bot">¡Hola! Soy el asistente virtual de ARCON CORPORATION. Puedo orientarte sobre nuestros proyectos y servicios. ¿Qué te gustaría conocer?</div>
+  </div>
+  <div class="arcon-ai-suggestions" id="arconAiSuggestions">
+    <button type="button" data-question="¿Qué es ARCON 2.0?">ARCON 2.0</button>
+    <button type="button" data-question="¿Qué servicios ofrece ARCON?">Servicios</button>
+    <button type="button" data-question="¿Qué soluciones de inteligencia artificial ofrecen?">Inteligencia artificial</button>
+  </div>
+  <form class="arcon-ai-form" id="arconAiForm">
+    <input id="arconAiInput" type="text" maxlength="500" placeholder="Escribe tu pregunta..." autocomplete="off" aria-label="Escribe tu pregunta">
+    <button type="submit" aria-label="Enviar pregunta">➤</button>
+  </form>
+  <div class="arcon-ai-note">Versión inicial de orientación · Conexión de IA avanzada pendiente</div>
+</section>
+
+<script>
+  const menuToggle=document.getElementById("menuToggle");
+  const mainNav=document.getElementById("mainNav");
+  menuToggle.addEventListener("click",()=>{
+    const open=mainNav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded",String(open));
+  });
+  mainNav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
+    mainNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded","false");
+  }));
+
+
+  // ARCON AI - orientación inicial local. La conexión con un motor de IA real
+  // se añadirá mediante un backend seguro; nunca se expone una clave API en el navegador.
+  (() => {
+    const panel = document.getElementById("arconAiPanel");
+    const openBtn = document.getElementById("arconAiOpen");
+    const closeBtn = document.getElementById("arconAiClose");
+    const form = document.getElementById("arconAiForm");
+    const input = document.getElementById("arconAiInput");
+    const messages = document.getElementById("arconAiMessages");
+    const suggestions = document.getElementById("arconAiSuggestions");
+    if (!panel || !openBtn || !closeBtn || !form || !input || !messages) return;
+
+    const projects = [
+      {
+        id: "arcon 2.0", keys: ["arcon 2.0", "arcon2", "arcon dos"], name: "ARCON 2.0",
+        short: "Es un ecosistema digital para reunir herramientas, módulos y operaciones en un mismo entorno.",
+        detail: "Su propósito general es centralizar distintas herramientas y módulos para facilitar el trabajo desde un mismo entorno. La información disponible en esta página lo presenta como un ecosistema digital; no detalla todavía cada módulo ni sus funciones individuales."
+      },
+      {
+        id: "arcon vpn", keys: ["arcon vpn", "vpn", "privacidad", "conexion privada", "conexión privada"], name: "ARCON VPN",
+        short: "Es un concepto de solución para conexiones privadas y protección de la comunicación digital.",
+        detail: "El proyecto está orientado a la privacidad de las conexiones y a proteger la comunicación digital. La información publicada lo describe como una solución conceptual; no especifica proveedores, protocolos, servidores ni características técnicas concretas."
+      },
+      {
+        id: "apolo music center", keys: ["apolo music center", "apolo music", "apolo", "artistas", "lanzamientos musicales"], name: "APOLO MUSIC CENTER",
+        short: "Es un entorno digital para organizar el trabajo musical, acompañar a los artistas y gestionar lanzamientos.",
+        detail: "Su enfoque es apoyar el trabajo de los artistas y organizar procesos relacionados con la música y los lanzamientos. La descripción corporativa confirma ese propósito general, pero no enumera aquí todos los servicios, planes o plataformas de distribución disponibles."
+      },
+      {
+        id: "hosting vps", keys: ["hosting & vps", "hosting", "vps", "servidor", "alojamiento"], name: "HOSTING & VPS",
+        short: "Es infraestructura tecnológica para alojar proyectos digitales y acompañar su crecimiento.",
+        detail: "Este proyecto se enfoca en ofrecer una base de infraestructura para que sitios y otros proyectos digitales puedan estar alojados y crecer. La información disponible no indica todavía planes, capacidad, precios, centros de datos ni especificaciones de servidores."
+      },
+      {
+        id: "inteligencia artificial", keys: ["inteligencia artificial", " ia ", "automatizacion", "automatización", "soluciones inteligentes"], name: "INTELIGENCIA ARTIFICIAL",
+        short: "Es un área de investigación y desarrollo de soluciones inteligentes para apoyar procesos, analizar información y facilitar tareas.",
+        detail: "El área busca aplicar soluciones inteligentes para ayudar con procesos, análisis de información y tareas. ARCON AI es el asistente de orientación de esta página. Esta versión responde mediante información predefinida en el navegador y todavía no está conectada a un motor de IA externo."
+      },
+      {
+        id: "desarrollo web", keys: ["desarrollo web", "pagina web", "página web", "sitio web", "presencia digital", "webs"], name: "DESARROLLO WEB",
+        short: "Ofrece diseño y desarrollo de páginas web modernas para dar presencia digital a empresas, marcas y proyectos.",
+        detail: "Su objetivo es crear sitios web que presenten empresas, marcas y proyectos en Internet. La descripción corporativa confirma el enfoque en diseño y desarrollo web, pero no especifica todavía paquetes, tecnologías, tiempos ni tarifas."
+      }
+    ];
+    let lastProject = null;
+
+    function addMessage(text, who) {
+      const item = document.createElement("div");
+      item.className = "arcon-ai-message " + who;
+      item.textContent = text;
+      messages.appendChild(item);
+      messages.scrollTop = messages.scrollHeight;
+    }
+    function normalize(value) {
+      return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+    function answerQuestion(question) {
+      const normalized = normalize(question);
+      const q = " " + normalized + " ";
+      const asksForAllProjects =
+        /(seis|6)\s+(proyectos|areas|servicios)/.test(normalized) ||
+        /(cuales|lista|nombra|enumera).{0,55}(proyectos|seis proyectos)/.test(normalized) ||
+        /(proyectos|servicios).{0,45}(arcon corporation|arcon)/.test(normalized) ||
+        /(que|que).{0,35}(proyectos|servicios).{0,35}(tiene|ofrece|son)/.test(normalized);
+
+      if (asksForAllProjects) {
+        lastProject = null;
+        return "ARCON CORPORATION presenta seis proyectos: 1) ARCON 2.0: ecosistema digital para reunir herramientas, módulos y operaciones; 2) ARCON VPN: solución conceptual para conexiones privadas y protección de la comunicación digital; 3) APOLO MUSIC CENTER: entorno para organizar el trabajo musical, acompañar artistas y gestionar lanzamientos; 4) HOSTING & VPS: infraestructura para alojar proyectos digitales; 5) INTELIGENCIA ARTIFICIAL: investigación y desarrollo de soluciones para apoyar procesos y analizar información; y 6) DESARROLLO WEB: diseño y desarrollo de páginas web para empresas, marcas y proyectos. ¿Sobre cuál quieres conocer más?";
+      }
+
+      const project = projects.find(item => item.keys.some(key => q.includes(normalize(key))));
+      const asksForMore = /(mas|amplia|ampliar|detalle|detalles|explica|explicame|como funciona|para que sirve|cuentame|profundiza)/.test(normalized);
+      if (project) {
+        lastProject = project;
+        if (asksForMore) return project.name + ": " + project.detail;
+        return project.name + ": " + project.short + " Si quieres, puedo darte más detalles sobre su propósito y el alcance que está descrito en la información de ARCON.";
+      }
+      if (asksForMore && lastProject) {
+        return lastProject.name + ": " + lastProject.detail;
+      }
+      if (/(que es arcon corporation|que es arcon|quienes son arcon|sobre arcon|arcon corporation)/.test(normalized)) {
+        lastProject = null;
+        return "ARCON CORPORATION se presenta bajo el lema “Innovación · Tecnología · Futuro” y “Innovación que conecta”. Su página reúne proyectos y soluciones digitales en áreas como software, conectividad, música, infraestructura tecnológica, inteligencia artificial y desarrollo web.";
+      }
+      if (/(servicio|servicios|que ofrece|que hacen)/.test(normalized)) {
+        lastProject = null;
+        return "ARCON CORPORATION presenta seis áreas: ARCON 2.0, ARCON VPN, APOLO MUSIC CENTER, Hosting & VPS, Inteligencia Artificial y Desarrollo Web. Puedo explicarte cada proyecto por separado. ¿Cuál te interesa?";
+      }
+      if (/(contacto|correo|whatsapp|telefono)/.test(normalized)) {
+        return "Para comunicarte con ARCON CORPORATION, visita la sección Contacto de esta página y utiliza los medios de contacto publicados allí.";
+      }
+      if (/(gracias|muchas gracias)/.test(normalized)) {
+        return "¡Con gusto! Gracias por comunicarte con ARCON CORPORATION. Estoy aquí para orientarte sobre nuestros proyectos y servicios.";
+      }
+      if (/(^|\s)(hola|buenos dias|buenas tardes|buenas noches)(\s|$)/.test(normalized)) {
+        return "¡Hola! Bienvenido a ARCON CORPORATION. Soy ARCON AI, el asistente virtual de orientación. Puedo explicarte nuestros seis proyectos. ¿Qué te gustaría conocer?";
+      }
+      return "Gracias por tu pregunta. Todavía no tengo información confirmada sobre ese tema. Puedo orientarte sobre ARCON 2.0, ARCON VPN, APOLO MUSIC CENTER, Hosting & VPS, Inteligencia Artificial y Desarrollo Web. ¿Sobre cuál proyecto quieres preguntar?";
+    }
+    function send(text) {
+      const question = (text || "").trim();
+      if (!question) return;
+      addMessage(question, "user");
+      input.value = "";
+      window.setTimeout(() => addMessage(answerQuestion(question), "bot"), 250);
+    }
+    openBtn.addEventListener("click", () => {
+      panel.classList.add("open");
+      panel.setAttribute("aria-hidden", "false");
+      input.focus();
+    });
+    closeBtn.addEventListener("click", () => {
+      panel.classList.remove("open");
+      panel.setAttribute("aria-hidden", "true");
+    });
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      send(input.value);
+    });
+    if (suggestions) suggestions.addEventListener("click", event => {
+      const button = event.target.closest("button[data-question]");
+      if (button) send(button.dataset.question);
+    });
+  })();
+
+</script>
+</body>
+</html>

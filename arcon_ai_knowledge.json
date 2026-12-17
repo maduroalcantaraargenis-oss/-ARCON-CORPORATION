@@ -1,0 +1,47 @@
+{
+  "assistant": "ARCON AI",
+  "organization": {
+    "name": "ARCON CORPORATION",
+    "tagline": "Innovación · Tecnología · Futuro",
+    "motto": "Innovación que conecta",
+    "description": "ARCON CORPORATION se presenta bajo el lema “Innovación · Tecnología · Futuro” y “Innovación que conecta”. Su página reúne seis proyectos: ARCON 2.0, ARCON VPN, APOLO MUSIC CENTER, Hosting & VPS, Inteligencia Artificial y Desarrollo Web."
+  },
+  "projects": [
+    {
+      "name": "ARCON 2.0",
+      "description": "Ecosistema digital para reunir herramientas, módulos y operaciones en un mismo entorno.",
+      "detail": "Su propósito general es centralizar distintas herramientas y módulos para facilitar el trabajo desde un mismo entorno. La información disponible no detalla todavía cada módulo ni sus funciones individuales."
+    },
+    {
+      "name": "ARCON VPN",
+      "description": "Concepto de solución para conexiones privadas y protección de la comunicación digital.",
+      "detail": "Está orientado a la privacidad de las conexiones y a proteger la comunicación digital. No se especifican proveedores, protocolos, servidores ni características técnicas concretas."
+    },
+    {
+      "name": "APOLO MUSIC CENTER",
+      "description": "Entorno digital para organizar el trabajo musical, acompañar a los artistas y gestionar lanzamientos.",
+      "detail": "Busca apoyar el trabajo de los artistas y organizar procesos relacionados con la música y los lanzamientos. No se enumeran aquí todos los servicios, planes o plataformas de distribución disponibles."
+    },
+    {
+      "name": "HOSTING & VPS",
+      "description": "Infraestructura tecnológica para alojar proyectos digitales y acompañar su crecimiento.",
+      "detail": "Se enfoca en ofrecer una base de infraestructura para alojar sitios y otros proyectos digitales. No se indican todavía planes, capacidad, precios ni especificaciones de servidores."
+    },
+    {
+      "name": "INTELIGENCIA ARTIFICIAL",
+      "description": "Investigación y desarrollo de soluciones inteligentes para apoyar procesos, analizar información y facilitar tareas.",
+      "detail": "Busca aplicar soluciones inteligentes para ayudar con procesos, análisis de información y tareas. ARCON AI es el asistente de orientación de la página; esta versión usa información predefinida y no está conectada a un motor de IA externo."
+    },
+    {
+      "name": "DESARROLLO WEB",
+      "description": "Diseño y desarrollo de páginas web modernas para dar presencia digital a empresas, marcas y proyectos.",
+      "detail": "Su objetivo es crear sitios web que presenten empresas, marcas y proyectos en Internet. No se especifican todavía paquetes, tecnologías, tiempos ni tarifas."
+    }
+  ],
+  "limitations": "La versión actual de ARCON AI responde con información predefinida en el navegador. No está conectada todavía a un motor de IA externo.",
+  "project_list_answer": "ARCON CORPORATION presenta seis proyectos: 1) ARCON 2.0: ecosistema digital para reunir herramientas, módulos y operaciones; 2) ARCON VPN: solución conceptual para conexiones privadas y protección de la comunicación digital; 3) APOLO MUSIC CENTER: entorno para organizar el trabajo musical, acompañar artistas y gestionar lanzamientos; 4) HOSTING & VPS: infraestructura para alojar proyectos digitales; 5) INTELIGENCIA ARTIFICIAL: investigación y desarrollo de soluciones para apoyar procesos y analizar información; y 6) DESARROLLO WEB: diseño y desarrollo de páginas web para empresas, marcas y proyectos.",
+  "conversation_upgrade": {
+    "behavior": "Reconoce preguntas individuales sobre cada proyecto, ofrece una explicación ampliada y conserva el último proyecto mencionado para responder preguntas de seguimiento como “¿y cómo funciona?” o “dame más detalles”.",
+    "scope": "Las respuestas ampliadas se limitan a la información corporativa disponible. Cuando faltan especificaciones, servicios, precios o características técnicas, el asistente lo indica sin inventarlos."
+  }
+}
